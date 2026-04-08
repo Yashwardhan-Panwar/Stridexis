@@ -1,0 +1,40 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Your Shopping Cart</h1>
+
+{% if cart.items.all %}
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white border border-gray-200">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="py-2 px-4 border-b text-left">Product</th>
+                    <th class="py-2 px-4 border-b text-left">Price</th>
+                    <th class="py-2 px-4 border-b text-left">Quantity</th>
+                    <th class="py-2 px-4 border-b text-left">Total</th>
+                    <th class="py-2 px-4 border-b"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart.items.all %}
+                <tr>
+                    <td class="py-2 px-4 border-b">{{ item.product.name }}</td>
+                    <td class="py-2 px-4 border-b">${{ item.product.price }}</td>
+                    <td class="py-2 px-4 border-b">{{ item.quantity }}</td>
+                    <td class="py-2 px-4 border-b">${{ item.total_price }}</td>
+                    <td class="py-2 px-4 border-b">
+                        <a href="{% url 'remove_from_cart' item_id=item.id %}" class="text-red-600 hover:text-red-800">Remove</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="mt-6 text-right">
+        <p class="text-xl font-semibold">Total: ${{ cart.total_price }}</p>
+        <a href="{% url 'checkout' %}" class="btn-primary inline-block mt-4">Proceed to Checkout</a>
+    </div>
+{% else %}
+    <p class="text-gray-600">Your cart is empty. <a href="{% url 'product_list' %}" class="text-teal-700 hover:underline">Continue shopping</a></p>
+{% endif %}
+{% endblock %}
